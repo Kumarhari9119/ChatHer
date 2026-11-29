@@ -589,6 +589,15 @@ const configured = Boolean(
 const $ = id => document.getElementById(id);
 const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let app, auth, db, currentUser=null, activeChatId=null, activePartner=null;
+// Firebase Cloud Messaging configuration
+const VAPID_KEY = "BGVbIMTVRIWvyBituvf3ECXOVs5EXcBCaKe3_LWuYuJWs_aWTwN5IheBkZKGJYflk9Dn8Ug99pW1dp5hnZSp_1s";
+
+let messaging = null;
+let stopForegroundMessages = null;
+
+
+
+
 let stopChatList=null, stopMessages=null, signup=false, toastTimer;
 const chats = [];
 
@@ -2133,14 +2142,6 @@ setAuthMethod("email");
 if (configured) {
   try {
     app = initializeApp(firebaseConfig);
-
-
-
-const VAPID_KEY = "BGVbIMTVRIWvyBituvf3ECXOVs5EXcBCaKe3_LWuYuJWs_aWTwN5IheBkZKGJYflk9Dn8Ug99pW1dp5hnZSp_1s";
-
-
-let messaging = null;
-let stopForegroundMessages = null;
 
 
 
