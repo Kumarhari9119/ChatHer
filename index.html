@@ -1786,7 +1786,7 @@ $("verifyOtpBtn").onclick = async () => {
   }
 };
 
-await loadMyProfile();
+
 
 
 
@@ -2020,6 +2020,7 @@ if (configured) {
       if(!user){stopListeners();if(stopIncomingCalls)stopIncomingCalls();stopIncomingCalls=null;closeCallMedia();showAuth();return}
 
    $("authModal").classList.add("hidden");$("userName").textContent=user.displayName||user.email||"Private account";
+   await loadMyProfile();
    loadChats();
 
    listenForIncomingCalls();
