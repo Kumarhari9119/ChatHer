@@ -555,6 +555,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, query, updateDoc, where, orderBy, onSnapshot, serverTimestamp, deleteDoc,  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {
+  getMessaging,
+  getToken,
+  onMessage,
+  isSupported
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js";
 
 
 /*
@@ -1438,6 +1444,122 @@ async function startVideoCall(){
 
 }
 
+
+
+
+async function enableCallNotifications() {
+  try {
+    if (!currentUser) {
+      toast("Please login first.");
+      return;
+    }
+
+    if (!("Notification" in window)) {
+      toast("This browser does not support notifications.");
+      return;
+    }
+
+    if (!await isSupported()) {
+      toast("Push notifications are not supported here.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      toast("Please allow notifications in Chrome settings.");
+      return;
+    }
+
+    if (!messaging) {
+      messaging = getMessaging(app);
+    }
+
+    const registration = await navigator.serviceWorker.register(
+      "./firebase-messaging-sw.js"
+    );
+
+    const token = await getToken(messaging, {
+      vapidKey: VAPID_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      toast("Unable to generate notification token.");
+      return;
+    }
+
+    const hashBuffer = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(token)
+    );
+
+    const tokenId = Array.from(new Uint8Array(hashBuffer))
+      .map(b => b.toString(16).padStart(2, "0"))
+      .join("");
+
+    await setDoc(
+      doc(db, "users", currentUser.uid, "notificationTokens", tokenId),
+      {
+        token: token,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        userAgent: navigator.userAgent
+      },
+      { merge: true }
+    );
+
+    if (!stopForegroundMessages) {
+      stopForegroundMessages = onMessage(messaging, payload => {
+        const title =
+          payload.notification?.title || "Incoming video call";
+
+        toast(title);
+      });
+    }
+
+    toast("Call notifications enabled successfully!");
+
+  } catch (error) {
+    console.error("Notification setup error:", error);
+    toast("Notification error: " + error.message);
+  }
+}
+
+function addNotificationButton() {
+  if (document.getElementById("enableCallNotificationsBtn")) {
+    return;
+  }
+
+  const button = document.createElement("button");
+
+  button.id = "enableCallNotificationsBtn";
+  button.textContent = "🔔 Enable Call Notifications";
+
+  button.style.position = "fixed";
+  button.style.bottom = "20px";
+  button.style.right = "20px";
+  button.style.zIndex = "99999";
+  button.style.padding = "12px 16px";
+  button.style.borderRadius = "25px";
+  button.style.border = "none";
+  button.style.background = "#16865d";
+  button.style.color = "white";
+  button.style.cursor = "pointer";
+  button.style.boxShadow = "0 3px 12px #0004";
+
+  button.addEventListener("click", enableCallNotifications);
+
+  document.body.appendChild(button);
+}
+
+
+
+
+
+
+
+
 function listenForIncomingCalls() {
 
   if (stopIncomingCalls) stopIncomingCalls();
@@ -2008,6 +2130,19 @@ setAuthMethod("email");
 if (configured) {
   try {
     app = initializeApp(firebaseConfig);
+
+
+
+const VAPID_KEY = "BGVbIMTVRIWvyBituvf3ECXOVs5EXcBCaKe3_LWuYuJWs_aWTwN5IheBkZKGJYflk9Dn8Ug99pW1dp5hnZSp_1s";
+
+const PUSH_WORKER_URL = "https://chather.harinandankumar9119.workers.dev/";
+
+let messaging = null;
+let stopForegroundMessages = null;
+
+
+
+
     auth = getAuth(app);
     db = getFirestore(app);
 
@@ -2017,10 +2152,12 @@ if (configured) {
   "hidden",
   !user || user.uid !== ADMIN_UID
 );
-      if(!user){stopListeners();if(stopIncomingCalls)stopIncomingCalls();stopIncomingCalls=null;closeCallMedia();showAuth();return}
+      if(!user){stopListeners();if(stopIncomingCalls)stopIncomingCalls();stopIncomingCalls=null;closeCallMedia();showAuth();            
+        document.getElementById("enableCallNotificationsBtn")?.remove();return}
 
    $("authModal").classList.add("hidden");$("userName").textContent=user.displayName||user.email||"Private account";
    await loadMyProfile();
+   addNotificationButton();
    loadChats();
 
    listenForIncomingCalls();
