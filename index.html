@@ -589,21 +589,6 @@ const configured = Boolean(
 const $ = id => document.getElementById(id);
 const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let app, auth, db, currentUser=null, activeChatId=null, activePartner=null;
-
-
-
-const VAPID_KEY = "BGVbIMTVRIWvyBituvf3ECXOVs5EXcBCaKe3_LWuYuJWs_aWTwN5IheBkZKGJYflk9Dn8Ug99pW1dp5hnZSp_1s";
-
-const PUSH_WORKER_URL = "https://chather.harinandankumar9119.workers.dev/";
-
-let messaging = null;
-let stopForegroundMessages = null;
-
-
-
-
-
-
 let stopChatList=null, stopMessages=null, signup=false, toastTimer;
 const chats = [];
 
@@ -1416,6 +1401,7 @@ function makePeerConnection(callId,role){
   pc.onicecandidate=async event=>{if(!event.candidate)return;const side=role==="caller"?"callerCandidates":"calleeCandidates";try{await addDoc(collection(db,"calls",callId,side),event.candidate.toJSON())}catch(error){console.error(error);toast("Call network setup issue: "+error.message)}};
 
   pc.onconnectionstatechange=()=>{if(pc.connectionState==="connected")setCallStatus("Connected · video call in progress");else if(pc.connectionState==="connecting")setCallStatus("Connecting…");else if(["failed","disconnected"].includes(pc.connectionState))setCallStatus("Connection interrupted. You may need to call again.")};
+  
 
   peerConnection=pc;return pc;
 
@@ -1451,56 +1437,11 @@ async function startVideoCall(){
 
     $("callTitle").textContent="Calling "+(activePartner.name||"your contact");$("callOverlay").classList.remove("hidden");setCallStatus("Calling… waiting for answer");
 
-    const pc=makePeerConnection(currentCallId,"caller");const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+   const pc = makePeerConnection(currentCallId, "caller");
+const offer = await pc.createOffer();
 
-
-
-
-
-   
-await setDoc(callRef,{
-  chatId:activeChatId,
-  callerId:currentUser.uid,
-  calleeId:activePartner.uid,
-  status:"ringing",
-  offer:{type:offer.type,sdp:offer.sdp},
-  createdAt:serverTimestamp()
-});
-
-// Send background push notification
-try {
-  const idToken = await currentUser.getIdToken();
-
-  const pushResponse = await fetch(PUSH_WORKER_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      idToken: idToken,
-      callId: currentCallId,
-      callerName: currentUser.displayName || "Your contact"
-    })
-  });
-
-  const pushResult = await pushResponse.json();
-
-  if (!pushResponse.ok) {
-    console.error("Push notification failed:", pushResult);
-  } else {
-    console.log("Push notification result:", pushResult);
-  }
-
-} catch (pushError) {
-  console.error("Push notification error:", pushError);
-}
-
-// Continue normal video call
-watchCallDocument(currentCallId);
-
-
-
-
+    await setDoc(callRef,{chatId:activeChatId,callerId:currentUser.uid,calleeId:activePartner.uid,status:"ringing",offer:{type:offer.type,sdp:offer.sdp},createdAt:serverTimestamp()});watchCallDocument(currentCallId); 
+    await pc.setLocalDescription(offer);
 
   }catch(error){console.error(error);closeCallMedia();showMediaHelp(error.name==="NotAllowedError"?"Please allow camera and microphone permissions in your browser, then reload Chather.":error.message||"Could not start the call.")}
 
@@ -1861,7 +1802,7 @@ $("authForm").addEventListener("submit", async e => {
       await setDoc(doc(db, "users", cred.user.uid), {
         displayName: name,
         email,
-        phoneNumber: "",
+        
         createdAt: serverTimestamp()
       });
     } else {
@@ -2194,6 +2135,12 @@ if (configured) {
     app = initializeApp(firebaseConfig);
 
 
+
+const VAPID_KEY = "BGVbIMTVRIWvyBituvf3ECXOVs5EXcBCaKe3_LWuYuJWs_aWTwN5IheBkZKGJYflk9Dn8Ug99pW1dp5hnZSp_1s";
+
+
+let messaging = null;
+let stopForegroundMessages = null;
 
 
 
