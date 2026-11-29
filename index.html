@@ -33,7 +33,8 @@
   overflow-x: hidden;
   padding: 0 10px 14px;
 }
-.chatrow{width:100%;display:flex;gap:12px;align-items:center;padding:12px;border:0;background:transparent;color:inherit;text-align:left;border-radius:14px}.chatrow:hover{background:var(--panel2)}.chatrow.active{background:var(--green2)}.avatar{height:46px;width:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;font-weight:750;color:#fff;background:linear-gradient(145deg,#4d9c7b,#236b54);position:relative}.avatar.pink{background:linear-gradient(145deg,#d79ba7,#a95f7a)}.avatar.blue{background:linear-gradient(145deg,#7fa9db,#496b9d)}.avatar.gold{background:linear-gradient(145deg,#d8b46c,#9b7740)}.online{position:absolute;right:0;bottom:1px;width:12px;height:12px;background:#43c98c;border:2px solid var(--panel);border-radius:50%}.chatmeta{min-width:0;flex:1}.chathead{display:flex;justify-content:space-between;gap:6px;align-items:center}.chatname{font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.time{font-size:11px;color:var(--muted);white-space:nowrap}.preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.badge{background:var(--green);color:white;border-radius:20px;font-size:10px;padding:2px 6px}.sidefoot{margin-top:auto;padding:16px 20px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}.sidefoot .avatar{height:34px;width:34px;flex-basis:34px;font-size:12px}.usertext{flex:1;min-width:0}.usertext strong{display:block;font-size:12px}.usertext span{font-size:11px;color:var(--muted)}.main{   min-width:0; min-height:0;  overflow:hidden;   display:flex;   flex-direction:column;   position:relative;   background:var(--panel); }.topbar{height:83px;flex:0 0 83px;padding:16px 25px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}.topbar .avatar{height:44px;width:44px;flex-basis:44px}.person{flex:1;min-width:0}.person strong{display:block;font-size:15px}.person span{font-size:12px;color:var(--green)}.topactions{display:flex;gap:5px} 
+.chatrow{width:100%;display:flex;gap:12px;align-items:center;padding:12px;border:0;background:transparent;color:inherit;text-align:left;border-radius:14px}.chatrow:hover{background:var(--panel2)}.chatrow.active{background:var(--green2)}
+.avatar{height:46px;width:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;font-weight:750;color:#fff;background:linear-gradient(145deg,#4d9c7b,#236b54);position:relative}.avatar.pink{background:linear-gradient(145deg,#d79ba7,#a95f7a)}.avatar.blue{background:linear-gradient(145deg,#7fa9db,#496b9d)}.avatar.gold{background:linear-gradient(145deg,#d8b46c,#9b7740)}.online{position:absolute;right:0;bottom:1px;width:12px;height:12px;background:#43c98c;border:2px solid var(--panel);border-radius:50%}.chatmeta{min-width:0;flex:1}.chathead{display:flex;justify-content:space-between;gap:6px;align-items:center}.chatname{font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.time{font-size:11px;color:var(--muted);white-space:nowrap}.preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.badge{background:var(--green);color:white;border-radius:20px;font-size:10px;padding:2px 6px}.sidefoot{margin-top:auto;padding:16px 20px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}.sidefoot .avatar{height:34px;width:34px;flex-basis:34px;font-size:12px}.usertext{flex:1;min-width:0}.usertext strong{display:block;font-size:12px}.usertext span{font-size:11px;color:var(--muted)}.main{   min-width:0; min-height:0;  overflow:hidden;   display:flex;   flex-direction:column;   position:relative;   background:var(--panel); }.topbar{height:83px;flex:0 0 83px;padding:16px 25px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}.topbar .avatar{height:44px;width:44px;flex-basis:44px}.person{flex:1;min-width:0}.person strong{display:block;font-size:15px}.person span{font-size:12px;color:var(--green)}.topactions{display:flex;gap:5px} 
 
 .avatar img,
 .avatar-photo {
@@ -55,6 +56,16 @@
   object-fit: cover;
   border-radius: 50%;
 }
+
+
+.profile-preview {
+  width: 90px;
+  height: 90px;
+  flex: 0 0 90px;
+  margin: 0 auto 16px;
+  font-size: 25px;
+}
+
 
 .more-menu {
   position: absolute;
@@ -186,7 +197,13 @@
  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" placeholder="Search conversations" aria-label="Search conversations"></div>
  <div class="sectionlabel"><span>MESSAGES</span><span id="chatCount">04</span></div>
  <div class="chats" id="chatList"></div>
- <div class="sidefoot"><div class="avatar">HK</div><div class="usertext"><strong id="userName">Hari Nandan</strong><span>Private account</span></div><button class="iconbtn" id="accountBtn" title="Account settings"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.9.3l-.1.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.5-1 1.7 1.7 0 0 0-.9.3l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.3-1.9l-.1-.1v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.5 1.7 1.7 0 0 0-.3-.9l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.9-.3l.1-.1h3.4l.1.2a1.7 1.7 0 0 0 1.5 1 1.7 1.7 0 0 0 .9-.3l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .3 1.9l.1.1V15Z"/></svg></button></div>
+ <div class="sidefoot"><div class="avatar" id="myAvatar">HK</div><div class="usertext"><strong id="userName">Hari Nandan</strong><span>Private account</span></div>
+ 
+ 
+ <button class="iconbtn" id="profileBtn"
+  type="button" title="Edit profile photo">📷</button>
+ 
+ <button class="iconbtn" id="accountBtn" title="Account settings"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.9.3l-.1.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.5-1 1.7 1.7 0 0 0-.9.3l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.3-1.9l-.1-.1v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.5 1.7 1.7 0 0 0-.3-.9l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.9-.3l.1-.1h3.4l.1.2a1.7 1.7 0 0 0 1.5 1 1.7 1.7 0 0 0 .9-.3l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .3 1.9l.1.1V15Z"/></svg></button></div>
 </aside>
 <main class="main">
  <header class="topbar"><button class="iconbtn " id="backBtn" aria-label="Back to chats"><svg width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><div class="avatar" id="activeAvatar">A<span class="online"></span></div><div class="person"><strong id="activeName">select users or find a new user </strong><span id="activeStatus">● to find a new users use + (by email id of user) </span></div><div class="topactions"><button class="call-action" id="videoCallBtn" title="Start video call" aria-label="Start video call"><svg width="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></button><button class="iconbtn" id="infoBtn" title="Conversation info"><svg width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg></button><button class="iconbtn" id="moreBtn" title="More options"><svg width="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button></div></header>
@@ -380,7 +397,44 @@
 </div>
 
 
+<div class="modalback hidden" id="profileModal">
+  <div class="modal">
 
+    <h2>Your Profile</h2>
+    <p>Choose a profile picture for your ChatHer account.</p>
+
+    <div class="avatar profile-preview" id="profilePreview">
+      HK
+    </div>
+
+    <input
+      type="file"
+      id="profilePhotoInput"
+      accept="image/jpeg,image/png,image/webp"
+      hidden
+    >
+
+    <button class="primary" type="button" id="chooseProfilePhoto">
+      Choose Photo
+    </button>
+
+    <button class="primary" type="button"
+      id="saveProfilePhoto" disabled>
+      Upload & Save
+    </button>
+
+    <button class="primary" type="button"
+      id="closeProfileModal"
+      style="background:var(--panel2);color:var(--text)">
+      Cancel
+    </button>
+
+    <div class="tiny" style="text-align:center;margin-top:12px">
+      JPG, PNG or WebP · Maximum 5 MB
+    </div>
+
+  </div>
+</div>
 
 <script type="module">
 
@@ -432,7 +486,17 @@ let app, auth, db, currentUser=null, activeChatId=null, activePartner=null;
 let stopChatList=null, stopMessages=null, signup=false, toastTimer;
 const chats = [];
 
+// Cloudinary profile photo settings
+const CLOUDINARY_CLOUD_NAME = "zbgalhqw";
+const CLOUDINARY_UPLOAD_PRESET = "chather_profile_photos";
 
+const MAX_PROFILE_PHOTO_SIZE = 5 * 1024 * 1024;
+
+let myPhotoURL = "";
+let selectedProfilePhoto = null;
+let profilePreviewObjectURL = "";
+
+const profileListeners = new Map();
 
 // WebRTC call state. Audio/video travels peer-to-peer; Firestore is signaling only.
 
@@ -455,7 +519,104 @@ const ADMIN_UID = "sCI84D7jSmPtdy9J4DPmATqTW2l2";
 function toast(text){const t=$("toast");t.textContent=text;t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",3000)}
 function showAuth(message=""){ $("authModal").classList.remove("hidden"); $("authNotice").textContent=message || (configured ? "Your account is secured by Firebase Authentication." : "Setup required: add your Firebase web config to this file."); }
 function initials(name="User"){return name.split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()} 
-  function formatMessageText(text = "") {
+  function setAvatar(element, name, photoURL = "", showOnline = false) {
+  if (!element) return;
+
+  element.classList.toggle("has-photo", Boolean(photoURL));
+
+  const online = showOnline
+    ? '<span class="online"></span>'
+    : "";
+
+  element.innerHTML = photoURL
+    ? `<img class="avatar-photo" src="${safe(photoURL)}" alt="Profile photo">${online}`
+    : `${safe(initials(name || "User"))}${online}`;
+}
+
+
+// Load your own profile photo
+async function loadMyProfile() {
+  if (!currentUser) return;
+
+  try {
+    const profileSnap = await getDoc(
+      doc(db, "users", currentUser.uid)
+    );
+
+    const profile = profileSnap.exists()
+      ? profileSnap.data()
+      : {};
+
+    myPhotoURL = profile.photoURL || "";
+
+    const name = profile.displayName ||
+      currentUser.displayName ||
+      currentUser.email ||
+      "User";
+
+    $("userName").textContent = name;
+
+    setAvatar($("myAvatar"), name, myPhotoURL);
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
+  }
+}
+
+
+// Listen for profile picture changes of chat partners
+function watchPartnerProfiles() {
+  const partnerIds = new Set(chats.map(c => c.partnerId));
+
+  for (const [id, unsubscribe] of profileListeners) {
+    if (!partnerIds.has(id)) {
+      unsubscribe();
+      profileListeners.delete(id);
+    }
+  }
+
+  for (const id of partnerIds) {
+    if (profileListeners.has(id)) continue;
+
+    const unsubscribe = onSnapshot(
+      doc(db, "users", id),
+      snapshot => {
+        if (!snapshot.exists()) return;
+
+        const data = snapshot.data();
+
+        chats.forEach(chat => {
+          if (chat.partnerId === id) {
+            chat.partnerName = data.displayName || chat.partnerName;
+            chat.partnerEmail = data.email || chat.partnerEmail;
+            chat.photoURL = data.photoURL || "";
+          }
+        });
+
+        if (activePartner?.uid === id) {
+          activePartner.name =
+            data.displayName || activePartner.name;
+
+          activePartner.photoURL = data.photoURL || "";
+
+          setAvatar(
+            $("activeAvatar"),
+            activePartner.name,
+            activePartner.photoURL,
+            true
+          );
+        }
+
+        renderChats($("search").value);
+      },
+      error => console.error("Profile listener error:", error)
+    );
+
+    profileListeners.set(id, unsubscribe);
+  }
+}
+
+function formatMessageText(text = "") {
   return safe(text).replace(
     /https?:\/\/[^\s<]+/g,
     url => `<a class="message-link"
@@ -466,7 +627,16 @@ function initials(name="User"){return name.split(/\s+/).slice(0,2).map(x=>x[0]||
 }
 function fmtTime(ts){try{return ts?.toDate ? ts.toDate().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}) : ""}catch{return ""}}
 function fmtDay(ts){try{return ts?.toDate ? ts.toDate().toLocaleDateString() : ""}catch{return ""}}
-function stopListeners(){if(stopChatList)stopChatList();if(stopMessages)stopMessages();stopChatList=stopMessages=null}
+function stopListeners() {
+  if (stopChatList) stopChatList();
+  if (stopMessages) stopMessages();
+
+  stopChatList = null;
+  stopMessages = null;
+
+  profileListeners.forEach(unsubscribe => unsubscribe());
+  profileListeners.clear();
+}
 function renderChats(filter=""){
  const filtered=chats.filter(c=>(c.partnerName||"").toLowerCase().includes(filter.toLowerCase()));
  $("chatList").innerHTML=filtered.map(c=>`<button class="chatrow ${c.id===activeChatId?"active":""}" data-id="${safe(c.id)}">
@@ -487,7 +657,12 @@ function renderChats(filter=""){
 function renderMessages(items=[]){
  const partner=activePartner||{name:"Private conversation",email:""};
  $("activeName").textContent=partner.name||partner.email||"Private conversation";
- $("activeAvatar").textContent=initials(partner.name||partner.email);
+ setAvatar(
+  $("activeAvatar"),
+  partner.name || partner.email,
+  partner.photoURL || "",
+  true
+);
  $("activeStatus").textContent="🔒 Private chat";
  $("messages").innerHTML='<div class="daylabel">MESSAGES ARE PRIVATE TO PARTICIPANTS</div>'+items.map(m=>{
    const mine=m.senderId===currentUser?.uid;
@@ -562,6 +737,7 @@ function loadChats() {
     }
 
     chats.splice(0, chats.length, ...next);
+    watchPartnerProfiles();
     renderChats($("search").value);
 
     if (activeChatId && !chats.some(c => c.id === activeChatId)) {
@@ -595,7 +771,8 @@ async function openChat(id) {
   activePartner = {
     name: c.partnerName,
     email: c.partnerEmail,
-    uid: c.partnerId
+    uid: c.partnerId,
+    photoURL: c.photoURL || ""
   };
 
   renderChats($("search").value);
@@ -1324,6 +1501,178 @@ $("verifyOtpBtn").onclick = async () => {
     );
   }
 };
+
+await loadMyProfile();
+
+
+
+
+// Open profile editor
+$("profileBtn").onclick = () => {
+  if (!currentUser) return;
+
+  selectedProfilePhoto = null;
+
+  $("profilePhotoInput").value = "";
+  $("saveProfilePhoto").disabled = true;
+
+  setAvatar(
+    $("profilePreview"),
+    currentUser.displayName || "User",
+    myPhotoURL
+  );
+
+  $("profileModal").classList.remove("hidden");
+};
+
+
+// Choose image
+$("chooseProfilePhoto").onclick = () => {
+  $("profilePhotoInput").click();
+};
+
+
+// Preview and validate selected image
+$("profilePhotoInput").onchange = event => {
+  const file = event.target.files?.[0];
+
+  if (!file) return;
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    toast("Only JPG, PNG and WebP images are allowed.");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > MAX_PROFILE_PHOTO_SIZE) {
+    toast("Photo must be 5 MB or smaller.");
+    event.target.value = "";
+    return;
+  }
+
+  selectedProfilePhoto = file;
+
+  if (profilePreviewObjectURL) {
+    URL.revokeObjectURL(profilePreviewObjectURL);
+  }
+
+  profilePreviewObjectURL = URL.createObjectURL(file);
+
+  setAvatar(
+    $("profilePreview"),
+    "User",
+    profilePreviewObjectURL
+  );
+
+  $("saveProfilePhoto").disabled = false;
+};
+
+
+// Upload photo to Cloudinary and save URL in Firestore
+$("saveProfilePhoto").onclick = async () => {
+  if (!currentUser || !selectedProfilePhoto) {
+    toast("Please choose a photo first.");
+    return;
+  }
+
+  if (
+    !CLOUDINARY_CLOUD_NAME ||
+    CLOUDINARY_UPLOAD_PRESET === "YOUR_UNSIGNED_UPLOAD_PRESET"
+  ) {
+    toast("Please configure your Cloudinary upload preset.");
+    return;
+  }
+
+  const saveButton = $("saveProfilePhoto");
+
+  try {
+    saveButton.disabled = true;
+    saveButton.textContent = "Uploading...";
+
+    const formData = new FormData();
+
+    formData.append("file", selectedProfilePhoto);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+      {
+        method: "POST",
+        body: formData
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.secure_url) {
+      throw new Error(
+        result.error?.message || "Photo upload failed."
+      );
+    }
+
+    await updateDoc(
+      doc(db, "users", currentUser.uid),
+      {
+        photoURL: result.secure_url,
+        photoUpdatedAt: serverTimestamp()
+      }
+    );
+
+    myPhotoURL = result.secure_url;
+
+    setAvatar(
+      $("myAvatar"),
+      currentUser.displayName || "User",
+      myPhotoURL
+    );
+
+    $("profileModal").classList.add("hidden");
+
+    selectedProfilePhoto = null;
+
+    if (profilePreviewObjectURL) {
+      URL.revokeObjectURL(profilePreviewObjectURL);
+      profilePreviewObjectURL = "";
+    }
+
+    toast("Profile photo updated successfully!");
+
+  } catch (error) {
+    console.error("Profile photo upload error:", error);
+    toast("Photo upload failed: " + error.message);
+
+  } finally {
+    saveButton.disabled = !selectedProfilePhoto;
+    saveButton.textContent = "Upload & Save";
+  }
+};
+
+
+// Close profile editor
+$("closeProfileModal").onclick = () => {
+  $("profileModal").classList.add("hidden");
+
+  selectedProfilePhoto = null;
+  $("profilePhotoInput").value = "";
+
+  if (profilePreviewObjectURL) {
+    URL.revokeObjectURL(profilePreviewObjectURL);
+    profilePreviewObjectURL = "";
+  }
+};
+
+
+
+
+
+
+
 
 
 $("accountBtn").onclick=async()=>{if(auth&&currentUser){if(confirm("Sign out of Chather?")){stopListeners();await signOut(auth)}}};
